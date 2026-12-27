@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>糖分についてのメモ | HealthLog</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; color: #2d2d2d; background: #f4faec; font-size: 15px; line-height: 1.7; }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav { background: #5aad3f; position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 880px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 1.25rem; }
+    .logo { color: #fff; font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 8px; letter-spacing: .5px; }
+    .logo svg { width: 22px; height: 22px; }
+    .nav-links { list-style: none; display: flex; gap: 28px; }
+    .nav-links a { color: rgba(255,255,255,.88); font-size: 13px; transition: color .15s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a.active { color: #fff; font-weight: bold; }
+
+    /* MAIN */
+    main { max-width: 860px; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
+    .back-link {
+      display: inline-block; margin-bottom: 12px;
+      font-size: 12px; color: #3d8a1f;
+      border-bottom: 1px solid rgba(61,138,31,.35); padding-bottom: 2px;
+    }
+    .back-link:hover { color: #2d6a14; border-color: #2d6a14; }
+
+    /* WIKI ARTICLE */
+    .article {
+      background: #fff; border: 1px solid #c8e8a0;
+      padding: 26px 34px 40px;
+      font-size: 14.5px; line-height: 1.9; color: #202122;
+    }
+    .article h1 {
+      font-family: 'Hiragino Mincho ProN', 'Noto Serif JP', 'Linux Libertine', Georgia, serif;
+      font-weight: 400; font-size: 1.9rem; line-height: 1.3;
+      margin: 0 0 4px; padding-bottom: 6px;
+      border-bottom: 1px solid #a2b99a; color: #000;
+    }
+    .tagline { font-size: 12px; color: #54595d; margin: 6px 0 16px; }
+    .article p { margin: .5em 0 .9em; }
+    .article ul { margin: .4em 0 1em 1.6em; }
+    .article li { margin: .25em 0; }
+
+    /* TOC */
+    .toc {
+      display: block; max-width: 400px;
+      background: #f4faec; border: 2px solid #5aad3f;
+      box-shadow: 5px 5px 0 #b2dda0;
+      margin: 18px 0 30px; font-size: 13.5px; line-height: 1.6;
+    }
+    .toc summary {
+      display: flex; align-items: center; gap: 10px;
+      cursor: pointer; list-style: none;
+      background: #5aad3f; color: #fff; padding: 8px 14px;
+    }
+    .toc summary::-webkit-details-marker { display: none; }
+    .toc-title { font-weight: bold; letter-spacing: .1em; font-size: 14px; }
+    .toc summary::after { content: "▲ とじる"; margin-left: auto; font-size: 11px; opacity: .85; }
+    .toc:not([open]) summary::after { content: "▼ ひらく"; }
+    .toc > ol { list-style: none; margin: 0; padding: 14px 18px 16px; counter-reset: t1; }
+    .toc > ol > li { counter-increment: t1; margin-top: 8px; }
+    .toc > ol > li:first-child { margin-top: 0; }
+    .toc > ol > li > a { font-weight: bold; color: #2d6a14; }
+    .toc > ol > li > a::before { content: counter(t1) ". "; color: #5aad3f; }
+    .toc > ol > li > a:hover { color: #3d8a1f; text-decoration: underline; }
+    .toc ol ol { list-style: none; margin: 2px 0 0 14px; padding-left: 12px; counter-reset: t2; border-left: 1px solid #b2dda0; }
+    .toc ol ol > li { counter-increment: t2; }
+    .toc ol ol > li > a { color: #444; }
+    .toc ol ol > li > a::before { content: counter(t1) "." counter(t2) " "; color: #88c065; font-size: 12px; }
+    .toc ol ol > li > a:hover { color: #3d8a1f; text-decoration: underline; }
+
+    /* SECTIONS */
+    .article h2 {
+      font-family: 'Hiragino Mincho ProN', 'Noto Serif JP', 'Linux Libertine', Georgia, serif;
+      font-weight: 400; font-size: 1.45rem; line-height: 1.3;
+      margin: 1.5em 0 .5em; padding-bottom: 3px;
+      border-bottom: 1px solid #a2b99a; color: #000;
+      clear: both;
+    }
+    .article h3 { font-weight: bold; font-size: 1.05rem; margin: 1.1em 0 .3em; color: #1a1a1a; }
+
+    /* INFOBOX */
+    .infobox {
+      float: right; width: 250px;
+      margin: 4px 0 14px 22px;
+      background: #f4faec; border: 1px solid #a2b99a;
+      font-size: 12.5px; line-height: 1.6;
+    }
+    .infobox .ib-title { background: #b2dda0; color: #1f4d0e; font-weight: bold; text-align: center; padding: 6px 8px; }
+    .infobox table { width: 100%; border-collapse: collapse; }
+    .infobox th, .infobox td { padding: 5px 8px; text-align: left; vertical-align: top; border-top: 1px solid #d0e8b8; }
+    .infobox th { width: 5em; background: #e8f5d8; color: #2d6a14; font-weight: bold; }
+
+    /* DATA TABLE */
+    .wikitable { border-collapse: collapse; margin: .6em 0 1.2em; font-size: 13px; }
+    .wikitable th, .wikitable td { border: 1px solid #a2b99a; padding: 6px 12px; text-align: left; }
+    .wikitable th { background: #e8f5d8; color: #2d6a14; }
+    .table-wrap { overflow-x: auto; }
+
+    .notes { clear: both; margin-top: 2em; font-size: 12px; color: #54595d; border-top: 1px solid #c8ccd1; padding-top: 10px; }
+
+    /* FOOTER */
+    footer { background: #3d8a1f; padding: 1.75rem 1.25rem; text-align: center; margin-top: 2rem; }
+    .footer-links { list-style: none; display: flex; justify-content: center; gap: 20px; margin-bottom: .75rem; }
+    .footer-links a { font-size: 12px; color: rgba(255,255,255,.78); }
+    .footer-links a:hover { color: #fff; }
+    footer p { font-size: 12px; color: rgba(255,255,255,.6); }
+
+    @media (max-width: 640px) {
+      .article { padding: 20px 18px 32px; }
+      .article h1 { font-size: 1.5rem; }
+      .article h2 { font-size: 1.25rem; }
+      .infobox { float: none; width: 100%; margin: 10px 0 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 4 13.5 4 8.5C4 5.46 6.46 3 9.5 3C11.04 3 12.43 3.62 13.44 4.64C13.74 4.95 14 5.28 14.22 5.64C14.44 5.28 14.7 4.95 15 4.64C16.01 3.62 17.4 3 18.94 3C21.98 3 24.44 5.46 24.44 8.5C24.44 13.5 16 21 16 21" fill="#fff" stroke="none"/></svg>
+      HealthLog
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="blog.html">ブログ</a></li>
+      <li><a href="column.html" class="active">コラム</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <a class="back-link" href="column.html">← コラムへ戻る</a>
+
+  <article class="article">
+    <h1>糖分についてのメモ</h1>
+    <p class="tagline">HealthLog より</p>
+
+    <p>この項目では、糖分の種類や体の中での働き、摂りすぎたときの影響、摂取量の目安について、調べたことを整理する。あわせて、自分が甘い物を減らすために試していることも記録する。</p>
+
+    <details class="toc" open>
+      <summary><span class="toc-title">目次</span></summary>
+      <ol>
+        <li><a href="#what">糖分とは</a>
+          <ol>
+            <li><a href="#what-def">糖質と糖類</a></li>
+            <li><a href="#what-kind">主な種類</a></li>
+            <li><a href="#what-sweet">甘いものの種類</a></li>
+          </ol>
+        </li>
+        <li><a href="#role">体の中での働き</a>
+          <ol>
+            <li><a href="#role-brain">脳のエネルギー源</a></li>
+            <li><a href="#role-sugar">血糖値とインスリン</a></li>
+          </ol>
+        </li>
+        <li><a href="#excess">摂りすぎの影響</a>
+          <ol>
+            <li><a href="#excess-spike">血糖値の急上昇と急降下</a></li>
+            <li><a href="#excess-other">体重・虫歯など</a></li>
+          </ol>
+        </li>
+        <li><a href="#amount">摂取量の目安</a>
+          <ol>
+            <li><a href="#amount-who">WHOの指針</a></li>
+            <li><a href="#amount-drink">身近な飲み物の糖分</a></li>
+          </ol>
+        </li>
+        <li><a href="#mine">自分の対策メモ</a>
+          <ol>
+            <li><a href="#mine-try">試していること</a></li>
+            <li><a href="#mine-notice">気づいたこと</a></li>
+          </ol>
+        </li>
+      </ol>
+    </details>
+
+    <h2 id="what">糖分とは</h2>
+    <aside class="infobox">
+      <div class="ib-title">糖分</div>
+      <table>
+        <tr><th>主な種類</th><td>ブドウ糖、果糖、ショ糖（砂糖）など</td></tr>
+        <tr><th>エネルギー</th><td>1gあたり約4kcal</td></tr>
+        <tr><th>主な供給源</th><td>砂糖、ごはん・パンなどの穀類、果物、清涼飲料水</td></tr>
+        <tr><th>WHOの目安</th><td>遊離糖類は総エネルギーの10%未満（5%未満が望ましい）</td></tr>
+      </table>
+    </aside>
+    <p>糖分とは、一般に砂糖をはじめとする甘味のある炭水化物の総称として使われる言葉である。食品表示などでは、もう少し細かく区別されている。</p>
+
+    <h3 id="what-def">糖質と糖類</h3>
+    <p>炭水化物は、食物繊維と「糖質」に分けられる。糖質のうち、ブドウ糖や果糖、ショ糖のように小さな単位でできているものが「糖類」である。ごはんやパンのでんぷんは糖質ではあるが、糖類ではない。食品の栄養成分表示で「糖質」と「糖類」が別に書かれているのはこのためである。</p>
+
+    <h3 id="what-kind">主な種類</h3>
+    <ul>
+      <li><b>ブドウ糖</b>：体や脳の主要なエネルギー源。</li>
+      <li><b>果糖</b>：果物やはちみつに多く含まれる。</li>
+      <li><b>ショ糖</b>：いわゆる砂糖。ブドウ糖と果糖が結合したもの。</li>
+    </ul>
+
+    <h3 id="what-sweet">甘いものの種類</h3>
+    <p>「甘いもの」は、材料や作られ方によっていくつかに分けられる。同じ甘味でも、糖類を含むものと含まないものがある。</p>
+    <div class="table-wrap">
+      <table class="wikitable">
+        <tr><th>分類</th><th>例</th><th>特徴</th></tr>
+        <tr>
+          <td>砂糖</td>
+          <td>上白糖、グラニュー糖、三温糖、黒砂糖、和三盆</td>
+          <td>主成分はショ糖。精製の度合いで色や風味が変わる。</td>
+        </tr>
+        <tr>
+          <td>天然の甘味料</td>
+          <td>はちみつ、メープルシロップ</td>
+          <td>はちみつはブドウ糖と果糖が中心、メープルシロップはショ糖が中心。どちらも糖類である。</td>
+        </tr>
+        <tr>
+          <td>でんぷん由来の甘味料</td>
+          <td>水あめ、果糖ぶどう糖液糖（異性化糖）</td>
+          <td>でんぷんを分解して作る。清涼飲料水やお菓子、加工食品に広く使われている。</td>
+        </tr>
+        <tr>
+          <td>糖アルコール</td>
+          <td>キシリトール、エリスリトール、マルチトール</td>
+          <td>砂糖よりカロリーが低めのものが多い。食べすぎるとお腹がゆるくなることがある。</td>
+        </tr>
+        <tr>
+          <td>高甘味度甘味料</td>
+          <td>アスパルテーム、スクラロース、アセスルファムK、ステビア</td>
+          <td>砂糖よりずっと甘く、少量で足りる。「糖類ゼロ」の飲み物などに使われる。</td>
+        </tr>
+        <tr>
+          <td>甘い食べ物・飲み物</td>
+          <td>チョコレート、ケーキ、和菓子、アイス、菓子パン、清涼飲料水、果物</td>
+          <td>上のような甘味料や糖類が組み合わさっている。果物は果糖などの糖類のほか、食物繊維やビタミンも含む。</td>
+        </tr>
+      </table>
+    </div>
+    <p>「糖類ゼロ」「ノンシュガー」と書かれていても、甘味料は使われていることが多い。また、糖質（でんぷんなど）が含まれている場合もあるので、栄養成分表示で確認するとよい。</p>
+
+    <h2 id="role">体の中での働き</h2>
+    <h3 id="role-brain">脳のエネルギー源</h3>
+    <p>脳は主にブドウ糖をエネルギー源として使うとされる。そのため、極端に糖質を減らすと、疲れやすさや集中力の低下を感じることがある。糖分は悪者というより、量と摂り方の問題だと考えたほうがよさそうである。</p>
+
+    <h3 id="role-sugar">血糖値とインスリン</h3>
+    <p>食事で糖質を摂ると、血液中のブドウ糖の濃度（血糖値）が上がる。すると膵臓からインスリンというホルモンが分泌され、ブドウ糖が細胞に取り込まれて血糖値が下がる。</p>
+
+    <h2 id="excess">摂りすぎの影響</h2>
+    <h3 id="excess-spike">血糖値の急上昇と急降下</h3>
+    <p>甘い飲み物やお菓子のように吸収の速いものを空腹時に摂ると、血糖値が急に上がり、それを下げようとインスリンが多く分泌される。その反動で血糖値が急に下がると、眠気やだるさ、再び甘い物がほしくなる感覚につながると言われている。いわゆる「血糖値スパイク」である。</p>
+
+    <h3 id="excess-other">体重・虫歯など</h3>
+    <p>摂りすぎた糖分は脂肪として蓄えられやすく、体重増加の一因になる。また、口の中に糖分が長く残ると虫歯のリスクが上がる。長期的には、糖尿病などの生活習慣病のリスクとも関わる。</p>
+
+    <h2 id="amount">摂取量の目安</h2>
+    <h3 id="amount-who">WHOの指針</h3>
+    <p>WHO（世界保健機関）は2015年の指針で、「遊離糖類」の摂取を総エネルギー摂取量の10%未満に抑えるよう推奨している。さらに5%未満（成人でおよそ25g、小さじ6杯程度）にすると追加の健康効果があるとしている。遊離糖類とは、食品に加えられた砂糖類と、はちみつ・シロップ・果汁に含まれる糖類のことで、果物をそのまま食べたときの糖分は含まれない。</p>
+
+    <h3 id="amount-drink">身近な飲み物の糖分</h3>
+    <p>清涼飲料水には、思っている以上に糖分が含まれている。たとえばコーラは、500mlでおよそ50g台の糖分を含む。1本飲むだけで、WHOの「5%未満」の目安である25gを大きく超える計算になる。</p>
+    <div class="table-wrap">
+      <table class="wikitable">
+        <tr><th>飲み物</th><th>量</th><th>糖分の目安</th></tr>
+        <tr><td>コーラ</td><td>500ml</td><td>約50g台</td></tr>
+        <tr><td>WHOの目安（5%未満）</td><td>1日</td><td>約25g</td></tr>
+      </table>
+    </div>
+    <p>商品によって含有量は異なるため、実際の数値は栄養成分表示で確認するのがよい。</p>
+
+    <h2 id="mine">自分の対策メモ</h2>
+    <h3 id="mine-try">試していること</h3>
+    <ul>
+      <li>どうしても甘い物が食べたくなったときは豆乳を飲む。</li>
+      <li>甘い物の代わりにナッツを食べる。</li>
+      <li>フルーツフレーバーティーで気をまぎらわせる。</li>
+      <li>金曜日をチートデーにして、それ以外の日は我慢する。</li>
+      <li>甘い物を一口食べたら、遠くに置いて一気に食べないようにする。</li>
+    </ul>
+
+    <h3 id="mine-notice">気づいたこと</h3>
+    <p>甘い物の代わりにポテチやナッツを食べるようになってしまうなど、別のものに置き換わるだけのこともあった。ストレスがあるときや、朝ごはんが足りていないときに、甘い物がほしくなりやすい気がしている。原因を一つずつ切り分けて、少しずつ減らしていきたい。</p>
+
+    <p class="notes">このページは個人の学習メモであり、医学的なアドバイスではない。体調に不安がある場合は、医師や管理栄養士に相談すること。内容は今後の学習にあわせて加筆・修正される。</p>
+  </article>
+</main>
+
+<footer>
+  <ul class="footer-links">
+    <li><a href="index.html">トップ</a></li>
+    <li><a href="blog.html">ブログ</a></li>
+    <li><a href="column.html">コラム</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <p>&copy; 2026 HealthLog</p>
+</footer>
+
+</body>
+</html>
