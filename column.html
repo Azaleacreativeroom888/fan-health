@@ -54,6 +54,8 @@
       border-radius: 14px; padding: 1.3rem 1.4rem;
       margin-bottom: 12px;
     }
+    a.col-card { display: block; transition: border-color .15s, box-shadow .15s; }
+    a.col-card:hover { border-color: #5aad3f; box-shadow: 0 2px 8px rgba(90,173,63,.12); }
     .col-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: .75rem; }
     .col-title { font-size: 16px; font-weight: bold; color: #2d6a14; line-height: 1.4; }
     .col-badge {
@@ -217,7 +219,6 @@
     ①と③と④を何かに代替することでもしかしたら間食することがなくなるかもしれない。</p>
     <div class="col-tags"><span class="tag">#やる気</span><span class="tag">#間食</span><span class="tag">#欲求</span></div>
   </div>
-</div>
 
   <!-- 失敗 section -->
   <div class="sec-label">失敗・反省</div>
@@ -271,7 +272,6 @@
     完全制限でなく「ちょい減らし（1食あたりの量を7割にする）」に変えたら無理なく続いた。極端にしないことが大事だと痛感した。</p>
     <div class="col-tags"><span class="tag">#糖質制限</span><span class="tag">#食事</span><span class="tag">#失敗</span></div>
   </div>
-</div>
 
   <!-- 医療用語 section -->
   <div class="sec-label">医療用語メモ</div>
@@ -408,9 +408,28 @@
       <span class="word-ja">体格指数（Body Mass Index）</span>
       <div class="word-def">体重(kg) ÷ 身長(m)²で算出される肥満度の指標。世界共通で使われるが、日本肥満学会の基準（25以上で肥満）はWHO基準（30以上）より厳しい。健診票では必ず登場する。</div>
     </div>
-    
+
     <div class="col-tags"><span class="tag">#健康診断</span><span class="tag">#医療英語</span><span class="tag">#翻訳メモ</span></div>
   </div>
+
+  <!-- レポート link -->
+  <div class="sec-label">レポート</div>
+
+  <a href="report1.html" class="col-card">
+    <div class="col-header">
+      <div class="col-title">本のレビュー一覧</div>
+      <span class="col-badge badge-tip">レビュー</span>
+    </div>
+    <p class="col-text">読んだ健康本のタイトル・著者・感想をまとめています。→</p>
+  </a>
+
+  <a href="report2.html" class="col-card">
+    <div class="col-header">
+      <div class="col-title">糖分についてのメモ</div>
+      <span class="col-badge badge-tip">メモ</span>
+    </div>
+    <p class="col-text">糖分について調べたことのメモをまとめています。→</p>
+  </a>
 
   <!-- 成果まとめ section -->
   <div class="sec-label">成果まとめ</div>
